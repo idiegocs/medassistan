@@ -2,6 +2,7 @@
 services:
   postgres:
     image: postgres:17
+    container_name: db-med-assistant
     environment:
       POSTGRES_DB: medassistan
       POSTGRES_USER: ${DB_USER:-medassistan}
