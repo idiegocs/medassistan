@@ -32,8 +32,8 @@ public class TestLLMcall implements CommandLineRunner {
 
         log.info("=============METADATA==============");
         log.info("Model: "+chatResponse.getMetadata().getModel());
-        log.info("TOken Entrada: "+chatResponse.getMetadata().getUsage().getPromptTokens());
-        log.info("TOken Salida: "+chatResponse.getMetadata().getUsage().getCompletionTokens());
+        log.info("Token Entrada: "+chatResponse.getMetadata().getUsage().getPromptTokens());
+        log.info("Token Salida: "+chatResponse.getMetadata().getUsage().getCompletionTokens());
         log.info("Finish Reason: "+chatResponse.getResult().getMetadata().getFinishReason());
 
     }
