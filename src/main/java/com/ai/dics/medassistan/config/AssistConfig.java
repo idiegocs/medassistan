@@ -3,6 +3,8 @@ package com.ai.dics.medassistan.config;
 
 
 import org.springframework.ai.chat.client.ChatClient;
+import org.springframework.ai.google.genai.GoogleGenAiChatModel;
+import org.springframework.ai.ollama.OllamaChatModel;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
@@ -10,10 +12,17 @@ import org.springframework.context.annotation.Configuration;
 public class AssistConfig {
 
 
-    @Bean
-    ChatClient  chatClient(ChatClient.Builder builder) {
+    @Bean("geminiClient")
+    ChatClient  geminiChatClient(GoogleGenAiChatModel chatModel) {
 
-        return builder.build();
+        return ChatClient.builder(chatModel).build();
+
+    }
+
+    @Bean("ollamaClient")
+    ChatClient  ollamaChatClient(OllamaChatModel chatModel) {
+
+        return ChatClient.builder(chatModel).build();
 
     }
 }

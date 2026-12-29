@@ -2,7 +2,7 @@ spring:
   application:
     name: medassistan
   profiles:
-    active: ollama   # ollama o gemini
+    active: ollama,gemini   # ambos: el modelo se elige por petición (?model=)
   datasource:
     url: ${DB_URL:jdbc:postgresql://localhost:5432/medassistan}
     username: ${DB_USER:medassistan}

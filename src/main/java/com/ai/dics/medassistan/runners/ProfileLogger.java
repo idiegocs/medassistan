@@ -17,8 +17,6 @@ public class ProfileLogger implements CommandLineRunner {
 
     @Override
     public void run(String... args) {
-        log.info("Perfil activo: {} | Modelo de chat: {}",
-                String.join(", ", env.getActiveProfiles()),
-                env.getProperty("spring.ai.model.chat"));
+        log.info("Perfiles activos: {}", String.join(", ", env.getActiveProfiles()));
     }
 }
