@@ -2,8 +2,6 @@ spring:
   application:
     name: medassistan
   ai:
-    model:
-      chat: google-genai
     google:
       genai:
         api-key: ${GEMINI_API_KEY}
