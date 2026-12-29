@@ -1,6 +1,8 @@
 spring:
   application:
     name: medassistan
+  profiles:
+    active: ollama   # ollama o gemini
   datasource:
     url: ${DB_URL:jdbc:postgresql://localhost:5432/medassistan}
     username: ${DB_USER:medassistan}
@@ -14,10 +16,4 @@ spring:
       hibernate.boot.allow_jdbc_metadata_access: false
       jakarta.persistence.database-product-name: PostgreSQL
       jakarta.persistence.database-major-version: 17
-  ai:
-    google:
-      genai:
-        api-key: ${GEMINI_API_KEY}
-        chat:
-          options:
-            model: gemini-3.5-flash-lite
+

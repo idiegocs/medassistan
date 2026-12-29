@@ -1,15 +1,14 @@
-package com.ai.dics.medassistan;
+package com.ai.dics.medassistan.runners;
 
 import lombok.extern.log4j.Log4j2;
 import org.springframework.ai.chat.model.ChatModel;
 import org.springframework.ai.chat.model.ChatResponse;
 import org.springframework.ai.chat.prompt.Prompt;
 import org.springframework.boot.CommandLineRunner;
-import org.springframework.stereotype.Component;
 
 import java.util.Objects;
 
-@Component
+//@Component
 @Log4j2
 public class TestLLMcall implements CommandLineRunner {
 
