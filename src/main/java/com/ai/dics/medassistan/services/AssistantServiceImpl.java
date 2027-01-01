@@ -26,13 +26,30 @@ public class AssistantServiceImpl implements AssistantService {
     @Value("classpath:prompts/explain-condition.st")
     private Resource explainConditionPrompt;
 
+    @Value("classpath:prompts/symptom-analysis.st")
+    private Resource symptomAnalysisPrompt;
+
+
+    @Value("classpath:prompts/diagnosis-cot.st")
+    private Resource diagnosticSymptomPrompt;
+
+    @Value("classpath:prompts/consultation.st")
+    private Resource consultPrompt;
+
+
     private PromptTemplate explainConditionTemplate;
+    private PromptTemplate symptomAnalysisTemplate;
+    private PromptTemplate diagnosticSymptomTemplate;
+    private PromptTemplate consultTemplate;
 
 
     @PostConstruct
     void init()
     {
         explainConditionTemplate=new PromptTemplate(explainConditionPrompt);
+        symptomAnalysisTemplate=new PromptTemplate(symptomAnalysisPrompt);
+        diagnosticSymptomTemplate=new PromptTemplate(diagnosticSymptomPrompt);
+        consultTemplate=new PromptTemplate(consultPrompt);
     }
 
     public AssistantServiceImpl(@Qualifier("geminiClient") ChatClient geminiChatClient, @Qualifier("ollamaClient")ChatClient ollamaChatClient) {
@@ -71,6 +88,42 @@ public class AssistantServiceImpl implements AssistantService {
 
         return chatClient.prompt(message)
                 //.user(u -> u.text(template).param("condicion",condition))
+                .call().content();
+    }
+
+    @Override
+    public String analyzeSymptoms(String symptoms, String model) {
+        log.info("analyzeSymptoms  symptoms |{}| {}",symptoms,model);
+        ChatClient chatClient= resolveClient(model);
+
+
+        String message= symptomAnalysisTemplate.render(Map.of("sintomas",symptoms));
+
+        return chatClient.prompt(message)
+                .call().content();
+    }
+
+    @Override
+    public String diagnosticSymptoms(String symptoms, String model) {
+        log.info("diagnosticSymptoms  symptoms |{}| {}",symptoms,model);
+        ChatClient chatClient= resolveClient(model);
+
+
+        String message= diagnosticSymptomTemplate.render(Map.of("sintomas",symptoms));
+
+        return chatClient.prompt(message)
+                .call().content();
+    }
+
+    @Override
+    public String consult(String query, String model) {
+        log.info("consult  query |{}| {}",query,model);
+        ChatClient chatClient= resolveClient(model);
+
+
+        String message= consultTemplate.render(Map.of("consulta",query));
+
+        return chatClient.prompt(message)
                 .call().content();
     }
 
