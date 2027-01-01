@@ -55,5 +55,33 @@ public class ChatController {
     }
 
 
+    @PostMapping(value = "/chat/symptom")
+    public ResponseEntity<String> symptomAnalisis(@Valid @RequestBody ChatRequest chatRequest)
+    {
+
+
+        return ResponseEntity.ok(assistantService.analyzeSymptoms(chatRequest.prompt(),chatRequest.model()));
+
+    }
+
+    @PostMapping(value = "/chat/diagnostic")
+    public ResponseEntity<String> diagnosticAnalisis(@Valid @RequestBody ChatRequest chatRequest)
+    {
+
+
+        return ResponseEntity.ok(assistantService.diagnosticSymptoms(chatRequest.prompt(),chatRequest.model()));
+
+    }
+
+    @PostMapping(value = "/chat/consult")
+    public ResponseEntity<String> consultAnalisis(@Valid @RequestBody ChatRequest chatRequest)
+    {
+
+
+        return ResponseEntity.ok(assistantService.consult(chatRequest.prompt(),chatRequest.model()));
+
+    }
+
+
 
 }
